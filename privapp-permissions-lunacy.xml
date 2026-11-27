@@ -11,4 +11,13 @@
     <privapp-permissions package="org.webosarchive.lunacy">
         <permission name="android.permission.STATUS_BAR"/>
     </privapp-permissions>
+    <!--
+      Android 15 grants a signature permission to a platform-signed app only if it is listed
+      here too ("not in signature permission allowlist" otherwise).
+      WRITE_SECURE_SETTINGS: Lunacy enables LunaKeyboard and makes it the keyboard on its first
+      start (SystemDefaults in Lunacy x86).
+    -->
+    <signature-permissions package="org.webosarchive.lunacy">
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+    </signature-permissions>
 </permissions>

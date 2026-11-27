@@ -6,18 +6,19 @@ adds to it. Each Bliss project we change has a local branch `lunacy` in the tree
 projects below is on anything else (a `repo sync` detaches them: check `lunacy` out again,
 rebasing it if the sync moved the project).
 
-Not hosted yet. Once it is, a `.repo/local_manifests/lunacy.xml` points these projects at the
-fork's repositories and `revision="lunacy"`.
+Each changed project's `lunacy` branch is pushed to a fork under github.com/Starkka15 (the
+Fork column). A `.repo/local_manifests/lunacy.xml` can point these projects at the forks with
+`revision="lunacy"`; not written yet.
 
-| Project | Upstream | Changes |
-|---|---|---|
-| `glodroid/aospext` | android-generic/glodroid_aospext | bindgen target triple for 32-bit Mesa NVK |
-| `external/alsa-utils` | android-generic/external_alsa-utils | inverted alsa-lib 1.2.15 log-handler checks |
-| `device/generic/firmware` | android-generic/device_generic_firmware | `ln -sfn` on incremental firmware copies |
-| `frameworks/base` | BlissOS/platform_frameworks_base | SystemUI: `config_lunacyOwnsStatusBar` leaves the status bar window to Lunacy |
-| `frameworks/native` | BlissOS/platform_frameworks_native | (branch only so far) |
-| `device/generic/common` | BlissOS/device_generic_common | (branch only so far) |
-| `bootable/aaropa` | BlissOS/bootable_aaropa | WebDroid x86: OS title, disk label, ISO name, initrd banner |
+| Project | Upstream | Fork | Changes |
+|---|---|---|---|
+| `glodroid/aospext` | android-generic/glodroid_aospext | Starkka15/glodroid_aospext | bindgen target triple for 32-bit Mesa NVK |
+| `external/alsa-utils` | android-generic/external_alsa-utils | Starkka15/external_alsa-utils | inverted alsa-lib 1.2.15 log-handler checks |
+| `device/generic/firmware` | android-generic/device_generic_firmware | Starkka15/device_generic_firmware | `ln -sfn` on incremental firmware copies |
+| `frameworks/base` | BlissOS/platform_frameworks_base | Starkka15/platform_frameworks_base | SystemUI: `config_lunacyOwnsStatusBar` leaves the status bar window to Lunacy |
+| `frameworks/native` | BlissOS/platform_frameworks_native | (not pushed) | (branch only so far) |
+| `device/generic/common` | BlissOS/device_generic_common | (not pushed) | (branch only so far) |
+| `bootable/aaropa` | BlissOS/bootable_aaropa | Starkka15/bootable_aaropa | WebDroid x86: OS title, disk label, ISO name, initrd banner |
 
 `vendor/lunacy` is this repository (H:\lunacy-rom), copied in by the build script.
 
