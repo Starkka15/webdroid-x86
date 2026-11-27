@@ -10,6 +10,9 @@
 <permissions>
     <privapp-permissions package="org.webosarchive.lunacy">
         <permission name="android.permission.STATUS_BAR"/>
+        <!-- A language picked in webOS's First Use becomes Android's (SystemDefaults.applyLanguage). -->
+        <permission name="android.permission.CHANGE_CONFIGURATION"/>
+        <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
     </privapp-permissions>
     <!--
       Android 15 grants a signature permission to a platform-signed app only if it is listed
@@ -19,5 +22,8 @@
     -->
     <signature-permissions package="org.webosarchive.lunacy">
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <permission name="android.permission.CHANGE_CONFIGURATION"/>
+        <!-- webOS's First Use lists the Wi-Fi networks around with location services still off. -->
+        <permission name="android.permission.NETWORK_SETUP_WIZARD"/>
     </signature-permissions>
 </permissions>
