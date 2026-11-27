@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Input devices Android should not open; merged with Bliss's /system/etc list.
+
+  VirtualBox mouse integration (vboxguest): while it is open, the guest claims absolute
+  pointing, so VirtualBox sends pointer position to it and clicks to the PS/2 mouse, and the
+  USB tablet gets nothing. Left closed, VirtualBox drives the USB tablet, which
+  idc/Vendor_80ee_Product_0021.idc makes a touchscreen: the mouse taps and swipes.
+-->
+<devices>
+    <device name="VirtualBox mouse integration" />
+</devices>

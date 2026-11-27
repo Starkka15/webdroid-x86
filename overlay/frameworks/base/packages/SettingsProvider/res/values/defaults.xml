@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WebDroid x86: show the on-screen keyboard even when Android sees a hardware keyboard.
+     Tablets such as the Samsung Series 7 Slate expose their buttons as a PC keyboard (i8042),
+     so with Android's default (false) no keyboard ever came up for text fields. A real
+     keyboard user can turn it off in Settings > System > Keyboard > Physical keyboard. -->
+<resources>
+    <bool name="def_show_ime_with_hard_keyboard">true</bool>
+</resources>

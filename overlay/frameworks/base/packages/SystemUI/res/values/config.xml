@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lunacy's bar is the status bar (the fork's StatusBarWindowControllerImpl). -->
+<resources>
+    <bool name="config_lunacyOwnsStatusBar">true</bool>
+</resources>

@@ -1,0 +1,3 @@
+bootanimation.zip is drawn by tools/make-bootanimation.sh: a moon going through its phases
+(drawn with ImageMagick, nothing copied) over the name "WebDroid x86" set in Prelude Light,
+webOS's typeface, from the Lunacy x86 checkout's luna/fonts (see the NOTICE there).

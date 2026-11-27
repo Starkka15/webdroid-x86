@@ -1,0 +1,6 @@
+# WebDroid x86: the screen stays in its natural landscape when the ROM runs in VirtualBox (Bliss
+# names the model from the machine's DMI, ro.product.bliss.model). Rotation is locked, and an
+# app asking for portrait is letterboxed rather than turning the screen. Real tablets rotate.
+on property:sys.boot_completed=1 && property:ro.product.bliss.model=VirtualBox
+    exec u:r:shell:s0 system system -- /system/bin/cmd window user-rotation lock 0
+    exec u:r:shell:s0 system system -- /system/bin/cmd window set-ignore-orientation-request true

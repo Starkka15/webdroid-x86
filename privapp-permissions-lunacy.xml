@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lunacy is a privileged app (/system/priv-app). Android grants a priv-app a privileged
+  permission only if it is listed here, platform signature or not; one requested and not
+  listed stops system_server at boot (ro.control_privapp_permissions=enforce).
+
+  STATUS_BAR: Lunacy turns Android's notification shade and heads-up popups off while it is the
+  whole interface (SystemBarWindow.disableAndroidShade in Lunacy x86).
+-->
+<permissions>
+    <privapp-permissions package="org.webosarchive.lunacy">
+        <permission name="android.permission.STATUS_BAR"/>
+    </privapp-permissions>
+</permissions>

@@ -1,0 +1,30 @@
+// Copy of AOSP hardware/libhardware/modules/gralloc (Apache 2.0) for Bliss's software display
+// path (nomodeset / HWACCEL=0: /dev/graphics/fb0 on efifb). EFI framebuffers scan out BGRX
+// while Android renders RGBA, so the stock module shows red and blue swapped; this one swaps
+// them when it copies each frame to the screen (framebuffer.cpp, "Lunacy:").
+//
+// libhardware loads gralloc.<ro.hardware> before gralloc.default, and ro.hardware is the
+// product name. The DRM paths (i915 on the Slate, virtio, amdgpu) set ro.hardware.gralloc,
+// which wins, so this module only runs where gralloc.default would have.
+cc_library_shared {
+    name: "gralloc.bliss_lunacy_x86_64",
+    relative_install_path: "hw",
+    proprietary: true,
+    shared_libs: [
+        "liblog",
+        "libcutils",
+    ],
+    srcs: [
+        "gralloc.cpp",
+        "framebuffer.cpp",
+        "mapper.cpp",
+    ],
+    header_libs: ["libhardware_headers"],
+    cflags: [
+        "-DLOG_TAG=\"gralloc\"",
+        "-Wno-missing-field-initializers",
+        // One buffer: every frame is copied to the screen (efifb can't page-flip anyway),
+        // which is where the red/blue swap happens.
+        "-DNUM_BUFFERS=1",
+    ],
+}

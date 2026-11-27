@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lunacy is the whole interface: no Android navigation bar. Back, Home and the card view are
+     Lunacy's gestures. Outranks device/generic/common's overlay, which sets this to true. -->
+<resources>
+    <bool name="config_showNavigationBar">false</bool>
+
+    <!-- WebDroid x86: Lunacy draws every notification (its status bar and dashboards replace
+         Android's shade), so it has Notification access from the first boot rather than
+         asking for it in First Use. -->
+    <string name="config_defaultListenerAccessPackages" translatable="false">org.webosarchive.lunacy</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WebDroid x86: Lunacy runs webOS's services (mail, messaging, the activity manager), which on
+  a TouchPad never slept. Out of battery optimisation from the first boot, so First Use doesn't
+  ask and mail doesn't arrive late.
+-->
+<config>
+    <allow-in-power-save package="org.webosarchive.lunacy"/>
+    <allow-in-data-usage-save package="org.webosarchive.lunacy"/>
+</config>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  WebDroid x86 is webOS: the OS hands Lunacy, its whole interface, what a TouchPad's LunaSysMgr
+  simply had, so First Use asks for none of it. Android grants these at first boot
+  (DefaultPermissionGrantPolicy reads etc/default-permissions); the owner can still take any
+  of them away in Android's settings.
+    storage   /media/internal is Android's shared storage
+    location  the System menu's Wi-Fi list, and webOS apps' positions (LocationService)
+    contacts, calendar  the Android account in Contacts and Calendar
+-->
+<exceptions>
+    <exception package="org.webosarchive.lunacy">
+        <permission name="android.permission.READ_EXTERNAL_STORAGE" fixed="false"/>
+        <permission name="android.permission.WRITE_EXTERNAL_STORAGE" fixed="false"/>
+        <permission name="android.permission.ACCESS_COARSE_LOCATION" fixed="false"/>
+        <permission name="android.permission.ACCESS_FINE_LOCATION" fixed="false"/>
+        <permission name="android.permission.READ_CONTACTS" fixed="false"/>
+        <permission name="android.permission.READ_CALENDAR" fixed="false"/>
+    </exception>
+</exceptions>

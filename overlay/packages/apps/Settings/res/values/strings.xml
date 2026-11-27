@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- WebDroid x86: Settings names the OS WebDroid x86, not BlissOS (bliss_strings.xml). -->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="bliss_version">WebDroid x86 version</string>
+    <string name="keywords_bliss_version">WebDroid x86 version, webdroid</string>
+    <string name="bliss_device">Device</string>
+    <string name="bliss_codename">Codename</string>
+    <string name="blissify_settings_title">Customize</string>
+    <string name="blissify_settings_summary">Customize your device</string>
+</resources>
