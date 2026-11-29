@@ -1,0 +1,152 @@
+/*
+ * WebDroid x86's installer, styled as webOS 3's First Use (com.palm.app.firstuse, css/Firstuse.css):
+ * its blue background, Prelude, white text with #b8ccf7 for the quieter lines, its translucent
+ * boxes, and its buttons (green to go on, light to go back, dark to cancel).
+ * Images: tools/make-installer-art.sh in lunacy-rom. Object names: Calamares' C++ (see BlissOS's
+ * stylesheet.qss for how to list them).
+ */
+
+#mainApp, #viewManager {
+    border-image: url(/usr/share/calamares/branding/webdroid/background.png) 0 0 0 0 stretch stretch;
+}
+
+QWidget {
+    font-family: "Prelude";
+    font-size: 17px;
+    color: #ffffff;
+}
+
+/* Let First Use's blue show through the pages. */
+#viewManagerStack, QStackedWidget, QScrollArea, QScrollArea > QWidget > QWidget,
+QTabWidget::pane, QSplitter, QGroupBox, QFrame, QLabel, QCheckBox, QRadioButton, QToolButton,
+#sidebarApp, #slideshow {
+    background: transparent;
+    border: none;
+}
+
+QLabel { color: #ffffff; }
+QLabel:disabled, QCheckBox:disabled, QRadioButton:disabled { color: rgba(255,255,255,0.4); }
+#mainText { font-size: 26px; }
+#summaryTitle, #summaryItemTitle { font-size: 22px; }
+#summaryItemBody { color: #b8ccf7; }
+
+/* Buttons: First Use's own images, nine-sliced. */
+QPushButton {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-back.png) 12 12 12 12 stretch stretch;
+    border-width: 12px;
+    padding: -6px 18px;
+    min-width: 110px;
+    min-height: 28px;
+    color: #333333;
+    font-size: 18px;
+}
+QPushButton:pressed {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-back-pressed.png) 12 12 12 12 stretch stretch;
+    color: #ffffff;
+}
+QPushButton:disabled {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-back-disabled.png) 12 12 12 12 stretch stretch;
+    color: rgba(51,51,51,0.5);
+}
+#view-button-next {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-next.png) 12 12 12 12 stretch stretch;
+    color: #ffffff;
+}
+#view-button-next:pressed {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-next-pressed.png) 12 12 12 12 stretch stretch;
+}
+#view-button-next:disabled {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-next-disabled.png) 12 12 12 12 stretch stretch;
+    color: rgba(255,255,255,0.5);
+}
+#view-button-cancel {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-cancel.png) 12 12 12 12 stretch stretch;
+    color: #ffffff;
+}
+#view-button-cancel:pressed {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-cancel-pressed.png) 12 12 12 12 stretch stretch;
+}
+#view-button-cancel:disabled {
+    border-image: url(/usr/share/calamares/branding/webdroid/button-cancel-disabled.png) 12 12 12 12 stretch stretch;
+    color: rgba(255,255,255,0.5);
+}
+/* The Welcome page's small link buttons (support, known issues) and the debug button stay plain. */
+#aboutButton, #debugButton, #supportButton, #knownIssuesButton, #releaseNotesButton, #donateButton {
+    border-image: none;
+    border: none;
+    background: transparent;
+    color: #b8ccf7;
+    min-width: 0;
+    padding: 4px;
+}
+
+/* Text fields and drop-downs: First Use's white field. */
+QLineEdit, QComboBox, QSpinBox {
+    border-image: url(/usr/share/calamares/branding/webdroid/field.png) 10 10 10 10 stretch stretch;
+    border-width: 10px;
+    padding: -4px 4px;
+    min-height: 26px;
+    color: #333333;
+    selection-background-color: #3c7baf;
+    selection-color: #ffffff;
+}
+QComboBox::drop-down { border: none; width: 24px; }
+QComboBox QAbstractItemView {
+    background: #f2f2f2;
+    color: #333333;
+    border: 1px solid #9a9a9a;
+    selection-background-color: #3c7baf;
+    selection-color: #ffffff;
+}
+
+/* Lists and trees (disks, partitions, options): First Use's translucent box. */
+QTreeView, QListView, QTableView, QTextBrowser, QPlainTextEdit, QTextEdit {
+    background: rgba(0,0,0,0.22);
+    alternate-background-color: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+    color: #ffffff;
+    selection-background-color: rgba(60,123,175,0.9);
+    selection-color: #ffffff;
+    outline: none;
+}
+QTreeView::item, QListView::item { padding: 3px 0; }
+QTreeView::item:hover, QListView::item:hover { background: rgba(255,255,255,0.06); }
+QHeaderView, QHeaderView::section {
+    background: transparent;
+    color: #b8ccf7;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+    padding: 4px 8px;
+}
+
+/* Install progress. */
+QProgressBar {
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 9px;
+    min-height: 18px;
+    max-height: 18px;
+    text-align: center;
+    color: #ffffff;
+}
+QProgressBar::chunk {
+    border-radius: 8px;
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 rgba(96,154,204,0.95), stop:1 rgba(60,123,175,0.95));
+}
+
+/* Thin scroll bars, as webOS's. */
+QScrollBar:vertical { background: transparent; width: 8px; margin: 2px; }
+QScrollBar:horizontal { background: transparent; height: 8px; margin: 2px; }
+QScrollBar::handle { background: rgba(255,255,255,0.3); border-radius: 3px; min-height: 24px; min-width: 24px; }
+QScrollBar::add-line, QScrollBar::sub-line, QScrollBar::add-page, QScrollBar::sub-page { background: none; border: none; width: 0; height: 0; }
+
+QToolTip { background: #f2f2f2; color: #333333; border: 1px solid #9a9a9a; }
+QDialogButtonBox { dialogbuttonbox-buttons-have-icons: 0; }
+QMessageBox, QDialog { background: #26427a; }
+
+/* The buttons' strip, joined to the steps below it (calamares-sidebar.qml) as one webOS command menu. */
+#navigation {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1, stop:0 #3d3d3d, stop:1 #333333);
+    border-top: 1px solid rgba(255,255,255,0.1);
+}

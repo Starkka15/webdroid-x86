@@ -1,0 +1,44 @@
+# WebDroid x86's installer: webOS First Use's look (see installer/README.md in lunacy-rom).
+---
+componentName:  webdroid
+
+welcomeStyleCalamares:   false
+welcomeExpandingLogo:   true
+
+# Full screen, as webOS's own First Use.
+windowExpanding:    fullscreen
+windowSize: 1024px,700px
+windowPlacement: center
+
+# The steps along the bottom (calamares-sidebar.qml), the buttons above them.
+sidebar: qml,bottom
+navigation: widget
+
+strings:
+    productName:         WebDroid x86
+    shortProductName:    WebDroid x86
+    version:             ""
+    shortVersion:        ""
+    versionedName:       WebDroid x86
+    shortVersionedName:  WebDroid x86
+    bootloaderEntryName: WebDroid x86
+    productUrl:          https://github.com/Starkka15/webdroid-x86
+    supportUrl:          https://github.com/Starkka15/webdroid-x86/issues
+    knownIssuesUrl:      https://github.com/Starkka15/webdroid-x86/issues
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+style:
+   SidebarBackground:        "#00000000"
+   SidebarText:              "#b8ccf7"
+   SidebarTextCurrent:       "#ffffff"
+   SidebarBackgroundCurrent: "#3c7baf"
+
+slideshow:               "show.qml"
+slideshowAPI: 2
+
+uploadServer :
+    type :    "none"

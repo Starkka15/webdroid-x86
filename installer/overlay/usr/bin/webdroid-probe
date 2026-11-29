@@ -1,0 +1,86 @@
+#!/bin/bash
+# WebDroid x86: picks the installer's boot options (the Advanced page) for this computer.
+# Reads /usr/share/calamares/modules/options.yaml (BlissOS's list) and writes
+# /tmp/webdroid/options.yaml (options.conf reads it first): every option tagged "# probe: <name>"
+# is selected when the probe <name> below finds it here ("# probe: <name> = <value>" also sets
+# the option's text box, its "default:", to <value>), and every group tagged
+# "# open-if: <names>" opens, so the choice shows. Untagged options keep BlissOS's defaults:
+# Android-x86's init already detects the graphics driver (and falls back to software rendering
+# when it doesn't know it), so only what init gets wrong or leaves to the user is probed.
+#   webdroid-probe            # writes the file, and lists what it found
+#   webdroid-probe --list     # only lists
+IN=/usr/share/calamares/modules/options.yaml
+OUT=/tmp/webdroid/options.yaml
+
+# A virtual machine: the CPU says so, or the firmware names a hypervisor.
+probe_vm() {
+    grep -qw hypervisor /proc/cpuinfo && return 0
+    grep -qiE 'virtualbox|innotek|vmware|qemu|kvm|bochs|xen|parallels|virtual machine' \
+        /sys/class/dmi/id/sys_vendor /sys/class/dmi/id/product_name 2>/dev/null
+}
+
+# A display driver that can't do 3D, which the kernel says when it starts it. init knows the
+# driver, so it picks hardware rendering, and SurfaceFlinger then crashes in Mesa (llvmpipe)
+# over and over: a black screen. VirtualBox's VMSVGA is the common case: vmwgfx reports the
+# legacy shader model (no 3D) and warns that it isn't on VMware. Not loading the driver
+# (nomodeset) gives Android the firmware's framebuffer and software rendering, which works.
+probe_no-3d() {
+    dmesg 2>/dev/null | grep -qE 'vmwgfx.*(Available shader model: Legacy|running on an unsupported hypervisor)'
+}
+
+# No graphics chip whose video decoding Android-x86 uses (VA-API: Intel, AMD), so videos play
+# through FFmpeg in software, which knows more formats than Android's own software decoders.
+probe_no-vaapi() {
+    local d
+    for d in /sys/bus/pci/devices/*; do
+        case "$(cat "$d/class" 2>/dev/null)" in 0x03*) ;; *) continue ;; esac
+        case "$(cat "$d/vendor" 2>/dev/null)" in 0x8086|0x1002) return 1 ;; esac
+    done
+    return 0
+}
+
+# Tablet sensors on the industrial I/O bus (accelerometer, light, gyroscope), which BlissOS
+# recommends giving a few seconds before Android looks for them.
+probe_iio-sensors() {
+    ls /sys/bus/iio/devices/*/in_accel_x_raw /sys/bus/iio/devices/*/in_accel_raw \
+       /sys/bus/iio/devices/*/in_anglvel_x_raw /sys/bus/iio/devices/*/in_illuminance_raw >/dev/null 2>&1
+}
+
+# An Intel Atom, whose deep sleep states BlissOS recommends limiting (freezes on some Atom SoCs).
+probe_atom() {
+    grep -m1 '^model name' /proc/cpuinfo | grep -q 'Atom'
+}
+
+declare -A FOUND
+for p in vm no-3d no-vaapi iio-sensors atom; do
+    if "probe_$p"; then FOUND[$p]=1; echo "webdroid-probe: $p"; fi
+done
+[ "$1" = --list ] && exit 0
+
+mkdir -p "${OUT%/*}"
+found=" ${!FOUND[*]} "
+awk -v found="$found" '
+    function any(list,   n, a, i) {
+        n = split(list, a, /[ ,]+/)
+        for (i = 1; i <= n; i++) if (a[i] != "" && index(found, " " a[i] " ")) return 1
+        return 0
+    }
+    # a "default:" line of the option just probed takes its "= <value>"
+    value != "" && /^ *default:/ { sub(/default:.*/, "default: \"" value "\""); print; value = ""; next }
+    /^ *- name:/ { value = "" }
+    {
+        print
+        if (match($0, /# (probe|open-if): .*/)) {
+            tag = substr($0, RSTART + 2)
+            key = substr(tag, 1, index(tag, ":") - 1)
+            names = substr(tag, index(tag, ":") + 2)
+            v = ""
+            if (index(names, " = ")) { v = substr(names, index(names, " = ") + 3); names = substr(names, 1, index(names, " = ") - 1) }
+            if (any(names)) {
+                # the keys go beside "name", one level in from the "- "
+                ind = $0; sub(/-.*/, "", ind); ind = ind "  "
+                print ind (key == "probe" ? "selected: true" : "expanded: true")
+                value = v
+            }
+        }
+    }' "$IN" > "$OUT.new" && mv "$OUT.new" "$OUT"

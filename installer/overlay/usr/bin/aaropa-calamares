@@ -1,0 +1,27 @@
+#!/bin/sh
+# WebDroid x86: opens the installer. BlissOS's asked which bootloader to install first
+# (GRUB, rEFInd or none); WebDroid x86 installs GRUB, which boots every BIOS and UEFI machine,
+# unless asked otherwise:
+#   aaropa-calamares [grub|refind|none] [calamares options]
+# The boot options are picked for this computer first (webdroid-probe).
+BOOTLOADER=grub
+case "$1" in
+grub | refind | none) BOOTLOADER=$1 && shift ;;
+esac
+
+if [ "$BOOTLOADER" = refind ]; then
+	if [ ! -d /sys/firmware/efi ]; then
+		echo "ERROR: rEFInd cannot be installed on non-UEFI systems"
+		exit 1
+	fi
+	case "$(uname -m)" in
+	x86_64 | amd64 | x86 | i*86) ;;
+	*) echo "ERROR: rEFInd only supports x64 and ia32 systems" && exit 1 ;;
+	esac
+fi
+
+sed -i -r 's/efiBootLoader: .+/efiBootLoader: "'"$BOOTLOADER"'"/g' /usr/share/calamares/modules/bootloader.conf
+
+webdroid-probe
+
+exec calamares "$@"

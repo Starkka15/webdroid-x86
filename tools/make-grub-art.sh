@@ -4,7 +4,8 @@
 #   blissos.png     32x32: the moon, the menu entries' icon (GRUB's --class blissos looks the
 #                   icon up by that name, so the file keeps it)
 # lunacy-rom-build.sh copies them over the downloaded theme (vimix-white-1080p) after lunch.
-# The moon is drawn as in make-bootanimation.sh. Needs ImageMagick 7 (WSL).
+# The moon is drawn as in make-bootanimation.sh. Needs ImageMagick 7 (WSL). GRUB reads only
+# 8-bit RGB/RGBA PNGs ("png: color type not supported" otherwise), hence PNG24:/PNG32:.
 #   tools/make-grub-art.sh [lunacy-x86 checkout]   # for the font; default ../lunacy-x86
 set -e
 HERE=$(cd "$(dirname "$0")/.." && pwd)
@@ -29,10 +30,10 @@ moon() {   # moon <w> <h> <cx> <cy> <r> <phase> <glow sigma> <out.png>
 # The menu box starts at 30% (324 px): the moon and the name sit above it.
 moon 1920 1080 960 120 72 0.5 18 background.png
 magick background.png -font "$FONT" -pointsize 44 -fill '#d6d6d6' -gravity north \
-    -annotate +0+222 "WebDroid x86" background.png
+    -annotate +0+222 "WebDroid x86" -depth 8 PNG24:background.png
 
 # The icon: a waxing gibbous moon, transparent around it.
 moon 32 32 16 16 13.5 0.38 0.01 icon.png
-magick icon.png \( +clone -fx "hypot(i-16,j-16) < 14.5 ? 1 : 0" \) -alpha off -compose copy_opacity -composite blissos.png
+magick icon.png \( +clone -fx "hypot(i-16,j-16) < 14.5 ? 1 : 0" \) -alpha off -compose copy_opacity -composite -depth 8 PNG32:blissos.png
 rm -f icon.png
 echo "grub/: $(ls)"

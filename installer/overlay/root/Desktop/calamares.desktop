@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Install WebDroid x86
+GenericName=WebDroid x86 Installer
+Keywords=calamares;system;installer;
+TryExec=calamares
+Exec=/usr/bin/bash -c /usr/bin/aaropa-calamares
+Icon=/etc/bliss/webdroid.png
+Terminal=false
+StartupNotify=true
+Categories=Qt;System;
+X-AppStream-Ignore=true
