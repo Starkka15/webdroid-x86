@@ -1,0 +1,11 @@
+// Packages WebDroid x86 brings, in /system/etc/webdroid/preinstall. Lunacy x86 installs each
+// once, as an ordinary package the owner can update or remove.
+
+// Preware, unchanged from https://github.com/webos-internals/preware (GPL-2.0). Rebuild it with
+// tools/build-preware.sh.
+prebuilt_etc {
+    name: "webdroid-preware.ipk",
+    src: "org.webosinternals.preware_1.9.18_all.ipk",
+    sub_dir: "webdroid/preinstall",
+    filename: "org.webosinternals.preware_1.9.18_all.ipk",
+}

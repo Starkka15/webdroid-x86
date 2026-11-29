@@ -1,0 +1,23 @@
+# webdroid-hwd: the root helper behind Lunacy's driver packages and button remapper.
+# See webdroid-hwd.c. Lunacy asks for work by setting sys.webdroid.hwd.
+# It runs as su (a userdebug domain); WebDroid boots SELinux permissive, as BlissOS does.
+
+on post-fs-data
+    mkdir /data/vendor/webdroid 0700 root root
+    mkdir /data/vendor/webdroid/drivers 0700 root root
+    mkdir /data/system/devices 0775 system system
+    mkdir /data/system/devices/keylayout 0775 system system
+    # Before zygote, so a driver binds its device before the framework's HALs look for it.
+    exec u:r:su:s0 root root -- /system/bin/webdroid-hwd boot
+
+on property:sys.boot_completed=1
+    exec_background u:r:su:s0 root root -- /system/bin/webdroid-hwd keys
+
+on property:sys.webdroid.hwd=apply
+    exec_background u:r:su:s0 root root -- /system/bin/webdroid-hwd apply
+
+on property:sys.webdroid.hwd=capture
+    exec_background u:r:su:s0 root root -- /system/bin/webdroid-hwd capture
+
+on property:sys.webdroid.hwd=keys
+    exec_background u:r:su:s0 root root -- /system/bin/webdroid-hwd keys

@@ -13,6 +13,8 @@
         <!-- A language picked in webOS's First Use becomes Android's (SystemDefaults.applyLanguage). -->
         <permission name="android.permission.CHANGE_CONFIGURATION"/>
         <permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+        <!-- Preware's Restart Device, which driver packages ask for (IpkgService in Lunacy x86). -->
+        <permission name="android.permission.REBOOT"/>
     </privapp-permissions>
     <!--
       Android 15 grants a signature permission to a platform-signed app only if it is listed
@@ -25,5 +27,6 @@
         <permission name="android.permission.CHANGE_CONFIGURATION"/>
         <!-- webOS's First Use lists the Wi-Fi networks around with location services still off. -->
         <permission name="android.permission.NETWORK_SETUP_WIZARD"/>
+        <permission name="android.permission.REBOOT"/>
     </signature-permissions>
 </permissions>

@@ -5,8 +5,9 @@ the home screen, so the whole device looks and behaves like HP webOS.
 
 This repository is a layer, `vendor/lunacy`, added to an unmodified BlissOS checkout. It
 inherits Bliss's `bliss_x86_64` product as it is: Bliss's hardware support is not changed
-here. Driver fixes for particular devices, if they are ever needed, belong in a separate
-package repository, not in this layer.
+here. Driver fixes for particular devices go in a separate package repository,
+[webdroid-x86-drivers](https://github.com/Starkka15/webdroid-x86-drivers), which Preware reads;
+this layer only has the generic helper that installs them (`hwd/`).
 
 ## What it adds
 
@@ -17,6 +18,23 @@ package repository, not in this layer.
 - **LunaKeyboard**, Lunacy's companion keyboard.
 - webOS's boot screen, the moon from the webOS CE doctor pulsing as LunaSysMgr showed it
   (`bootanimation/`, built by `tools/make-bootanimation.sh`).
+- The installer on the ISO, BlissOS's, made webOS's: First Use's look, the boot options picked
+  for the computer by themselves, no bootloader question (`installer/`, see its README).
+- **webdroid-hwd** (`hwd/`), a small root helper that init runs on request from Lunacy:
+  - Drivers: it installs a driver bundle only if it is signed with the WebDroid drivers key
+    (the public half is `hwd/drivers.pub`, installed as `/system/etc/webdroid/drivers.pub`), and
+    runs each installed driver's `boot.sh` at every boot, before Android starts. Bundles come in
+    Preware packages from the drivers feed; Lunacy hands them over after each install or
+    removal and sets `sys.webdroid.hwd=apply`.
+  - Buttons: for Lunacy x86's Buttons app it catches one press of any hardware button
+    (`capture`), and writes the person's assignments into generated key layouts in
+    `/data/system/devices/keylayout` (`keys`), so Android sends the chosen key for that button.
+    webOS actions such as rotation lock go to Lunacy as MACRO keys.
+  - Nothing device-specific is in the helper; it does what signed packages and the person ask.
+- **Preware**, unchanged (GPL-2.0, https://github.com/webos-internals/preware), in
+  `/system/etc/webdroid/preinstall` (`preinstall/`, rebuilt from its source by
+  `tools/build-preware.sh`). Lunacy x86 installs it once at first start as an ordinary package,
+  which the owner can update or remove.
 - On VirtualBox, the mouse works as a touchscreen (`idc/`, `excluded-input-devices.xml`).
 - A `bliss_lunacy_x86_64` product with its own `lunacy_x86_64` device (`bliss_lunacy_x86_64.mk`, `lunacy_x86_64/BoardConfig.mk`):
   Bliss's x86_64 product and board, with the file modes above added.
@@ -35,6 +53,7 @@ tools/sync-to-tree.sh /path/to/bliss          # copies this layer to vendor/luna
 # in the Bliss tree:
 . build/envsetup.sh
 lunch bliss_lunacy_x86_64-ap4a-userdebug
+vendor/lunacy/installer/build-install-sfs.sh bootable/aaropa/iso/install.sfs bootable/aaropa/iso/install.sfs
 make iso_img
 ```
 

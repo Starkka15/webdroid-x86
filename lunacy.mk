@@ -11,6 +11,12 @@ PRODUCT_PACKAGES += \
 # right order on EFI framebuffers. See gralloc/Android.bp.
 PRODUCT_PACKAGES += gralloc.bliss_lunacy_x86_64
 
+# The hardware helper: signed driver packages and the button remapper (hwd/).
+PRODUCT_PACKAGES += webdroid-hwd
+
+# Packages Lunacy x86 installs once at first start (preinstall/): Preware, for the drivers feed.
+PRODUCT_PACKAGES += webdroid-preware.ipk
+
 # Development builds: adbd on at boot, over TCP 5555 (no USB gadget in a VM or on most x86
 # tablets). Bliss's init reports userdebug builds as user (ro.adb.secure=1) for SafetyNet, so
 # adb needs a key: lunacy-rom-build.sh passes the build host's adbkey.pub as LUNACY_ADB_KEYS,

@@ -1,0 +1,24 @@
+// webdroid-hwd: WebDroid x86's hardware helper (driver packages, button remapper).
+// Generic: no device is named here; drivers come from signed packages.
+
+cc_binary {
+    name: "webdroid-hwd",
+    srcs: ["webdroid-hwd.c"],
+    shared_libs: [
+        "libcrypto",
+        "libcutils",
+        "liblog",
+    ],
+    cflags: ["-Wall", "-Werror", "-Wno-unused-parameter"],
+    init_rc: ["webdroid-hwd.rc"],
+    required: ["webdroid-drivers.pub"],
+}
+
+// The public half of the WebDroid drivers key. Driver bundles are signed with the private
+// half, which is kept out of every repo.
+prebuilt_etc {
+    name: "webdroid-drivers.pub",
+    src: "drivers.pub",
+    sub_dir: "webdroid",
+    filename: "drivers.pub",
+}
