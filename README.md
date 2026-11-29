@@ -57,6 +57,18 @@ vendor/lunacy/installer/build-install-sfs.sh bootable/aaropa/iso/install.sfs boo
 make iso_img
 ```
 
+A public release takes the release APKs and leaves out the development adb settings (adbd
+on TCP 5555 and the build host's adb key):
+
+```sh
+# in Lunacy x86:
+./gradlew :AndroidLuna:assembleX86_64Release :LunaKeyboard:assembleRelease
+# here:
+tools/update-prebuilts.sh --release ../lunacy-x86
+# in the Bliss tree, with the steps above:
+export WEBDROID_RELEASE=true
+```
+
 The BlissOS source is `BlissOS/platform_manifest`, branch `voyager-x86` (Android 15).
 
 ## Credits
