@@ -21,11 +21,14 @@ PRODUCT_PACKAGES += webdroid-preware.ipk
 # tablets). Bliss's init reports userdebug builds as user (ro.adb.secure=1) for SafetyNet, so
 # adb needs a key: lunacy-rom-build.sh passes the build host's adbkey.pub as LUNACY_ADB_KEYS,
 # installed as /product/etc/security/adb_keys. The key file is never part of this repository.
+# Release builds (WEBDROID_RELEASE=true, lunacy-rom-build.sh ... release) leave all of this out.
 ifneq ($(TARGET_BUILD_VARIANT),user)
+ifneq ($(WEBDROID_RELEASE),true)
 PRODUCT_PRODUCT_PROPERTIES +=     persist.sys.usb.config=adb     service.adb.tcp.port=5555
 ifneq ($(LUNACY_ADB_KEYS),)
 PRODUCT_ADB_KEYS := $(LUNACY_ADB_KEYS)
 PRODUCT_PACKAGES += adb_keys
+endif
 endif
 endif
 

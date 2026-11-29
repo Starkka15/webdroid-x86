@@ -1,15 +1,25 @@
 #!/bin/bash
-# Copies the x86_64 Lunacy APK and the keyboard from Lunacy x86's out/ into prebuilt/.
-#   tools/update-prebuilts.sh [lunacy repo]      # default ../lunacy-x86 (H:\lunacy-x86)
+# Copies the x86_64 Lunacy APK and the keyboard from Lunacy x86 into prebuilt/.
+#   tools/update-prebuilts.sh [--release] [lunacy repo]   # default ../lunacy-x86 (H:\lunacy-x86)
+# Development builds take the debug APKs in out/. --release takes the release APKs from the
+# Gradle outputs: no dev intents (install, sh, rawsh), which a public ISO must not have.
 # The ROM build re-signs both with the platform key, so debug or unsigned builds are fine.
 set -e
 HERE=$(cd "$(dirname "$0")/.." && pwd)
+RELEASE=no; [ "${1:-}" = --release ] && { RELEASE=yes; shift; }
 LUNACY=${1:-$HERE/../lunacy-x86}
 pick() { for f in "$@"; do [ -f "$f" ] && { echo "$f"; return; }; done; return 1; }
-SHELL_APK=$(pick "$LUNACY"/out/AndroidLuna-x86_64-release.apk "$LUNACY"/out/AndroidLuna-x86_64-debug.apk) ||
+if [ $RELEASE = yes ]; then
+    SHELL_APK=$(pick "$LUNACY"/AndroidLuna/build/outputs/apk/x86_64/release/AndroidLuna-x86_64-release-unsigned.apk) ||
+        { echo "update-prebuilts: no release AndroidLuna APK (gradlew :AndroidLuna:assembleX86_64Release)" >&2; exit 1; }
+    KBD_APK=$(pick "$LUNACY"/LunaKeyboard/build/outputs/apk/release/LunaKeyboard-release-unsigned.apk) ||
+        { echo "update-prebuilts: no release LunaKeyboard APK (gradlew :LunaKeyboard:assembleRelease)" >&2; exit 1; }
+else
+    SHELL_APK=$(pick "$LUNACY"/out/AndroidLuna-x86_64-debug.apk) ||
     { echo "update-prebuilts: no AndroidLuna-x86_64 APK in $LUNACY/out" >&2; exit 1; }
-KBD_APK=$(pick "$LUNACY"/out/LunaKeyboard-release.apk "$LUNACY"/out/LunaKeyboard-debug.apk) ||
+    KBD_APK=$(pick "$LUNACY"/out/LunaKeyboard-debug.apk) ||
     { echo "update-prebuilts: no LunaKeyboard APK in $LUNACY/out" >&2; exit 1; }
+fi
 cp "$SHELL_APK" "$HERE/prebuilt/AndroidLuna-x86_64.apk"
 cp "$KBD_APK" "$HERE/prebuilt/LunaKeyboard.apk"
 # Lunacy execs some of its native libraries (Node, busybox, qemu), so they must be real files
