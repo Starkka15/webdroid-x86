@@ -9,6 +9,21 @@ here. Driver fixes for particular devices go in a separate package repository,
 [webdroid-x86-drivers](https://github.com/Starkka15/webdroid-x86-drivers), which Preware reads;
 this layer only has the generic helper that installs them (`hwd/`).
 
+## Screenshots
+
+Taken on a Samsung Series 7 Slate (700T).
+
+| | |
+|---|---|
+| ![Card view with Android Files, the webOS Calendar and the Android browser](docs/screenshots/cardview.png) | ![Card view with webOS Memos, Android Files and the webOS Calendar](docs/screenshots/cardview-2.png) |
+| Card view: Android and webOS apps side by side | Card view, another mix |
+| ![The webOS Calendar open](docs/screenshots/webos-app.png) | ![The Android browser open](docs/screenshots/android-app.png) |
+| A webOS app: Calendar | An Android app: the browser |
+| ![Lock screen](docs/screenshots/lockscreen.png) | ![webOS home](docs/screenshots/home.png) |
+| Lock screen | Home |
+| ![Launcher, webOS apps](docs/screenshots/launcher.png) | ![Launcher, Android apps](docs/screenshots/launcher-android.png) |
+| Launcher: webOS apps | Launcher: Android apps |
+
 ## What it adds
 
 - **Lunacy x86** as a privileged system app, signed with the platform key, replacing
